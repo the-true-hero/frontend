@@ -1,0 +1,19 @@
+name: truehero-frontend
+
+services:
+  frontend:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./index.html:/var/www/truehero/index.html:ro
+      - ./assets:/var/www/truehero/assets:ro
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ${BACKEND_NETWORK:-truehero_default}
