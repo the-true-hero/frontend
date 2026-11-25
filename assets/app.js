@@ -697,7 +697,7 @@ $("#add").addEventListener("submit", async (e) => {
     const queued = await r.json();
     if (!r.ok) throw Error(extractError(queued, r.statusText));
 
-    const job = await waitForJob(queued.job_id, "后台正在生成特征并写入向量索引…");
+    const job = await waitForJob(queued.job_id, "后台正在生成特征并写入索引…");
     const d = job.result;
     const items = Array.isArray(d.items) ? d.items : [d];
 
@@ -743,7 +743,7 @@ async function refreshStats() {
     badge.className = ready ? "chip ok" : "chip";
 
     topStatsDot.className = ready ? "dot ok" : "dot warn";
-    topStatsText.textContent = `${imgCount} 张入库`;
+    topStatsText.textContent = `总计收录 ${imgCount} 张图片`;
 
     statsFooter.textContent =
       `当前图库：${imgCount} 张图片 · ${ready ? "数据库可搜索" : "数据库状态 " + d.status}` +

@@ -39,11 +39,11 @@
 
     <main>
       <section class="page-intro">
-        <h1>相似图片检索与入库</h1>
+        <h1>检索图片原图</h1>
         <p>
           拖放图片、点击选择文件，或在页面任意位置按
           <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd>
-          直接将剪贴板图片粘贴到下方选中的工作模式。
+          直接将剪贴板图片粘贴到下方。
         </p>
       </section>
 
@@ -66,7 +66,7 @@
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="M20 20l-3.8-3.8"></path>
               </svg>
-              <span>搜索相似图片</span>
+              <span>搜索原图</span>
             </button>
             <button
               type="button"
@@ -84,7 +84,7 @@
                 <path d="M12 16V4m0 0l-4 4m4-4l4 4"></path>
                 <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"></path>
               </svg>
-              <span>添加图片入库</span>
+              <span>添加原图入库</span>
             </button>
           </div>
 
@@ -130,9 +130,8 @@
           <div class="form-footer">
             <div class="topk-group">
               <label class="topk-label" for="search-limit">Top-K 数量</label>
-              <button type="button" class="filter-chip active" data-topk="10">10</button>
-              <button type="button" class="filter-chip" data-topk="24">24</button>
-              <button type="button" class="filter-chip" data-topk="50">50</button>
+              <button type="button" class="filter-chip active" data-topk="8">8</button>
+              <button type="button" class="filter-chip" data-topk="16">16</button>
               <input
                 id="search-limit"
                 class="md-input"
@@ -178,7 +177,7 @@
           </div>
 
           <div class="form-footer">
-            <span id="add-hint" class="topk-label">未选择图片 · 支持自动去重与特征复用</span>
+            <span id="add-hint" class="topk-label">未选择图片 · 支持自动去重</span>
             <button type="submit" id="add-submit" class="btn btn-filled" disabled>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M12 5v14M5 12h14"></path>
@@ -235,7 +234,7 @@
       </section>
 
       <!-- System & Telemetry -->
-      <section id="telemetry" aria-label="设备和服务状态">
+      <section id="telemetry" aria-label="服务状态">
         <div class="section-head">
           <h2 class="section-title">
             <svg class="icon" viewBox="0 0 24 24">
@@ -354,7 +353,7 @@
         <div class="footer-links">
           <a href="/docs" target="_blank" rel="noopener">OpenAPI</a>
           <a href="/health" target="_blank" rel="noopener">Health</a>
-          <a href="https://github.com/the-true-hero/backend" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/the-true-hero" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </footer>
